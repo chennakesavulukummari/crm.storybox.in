@@ -1,0 +1,541 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #faf9f6; 
+  --bg-secondary: #f4f2ec; /* Beautiful warm light cream sidebar background */
+  --bg-tertiary: #e9e6de;
+  --bg-card: #ffffff; /* High contrast pure white cards */
+  
+  --accent-gold: #736248; /* Darker, high-contrast bronze/olive gold matches screenshot logo */
+  --accent-gold-hover: #5c4e39;
+  --accent-gold-soft: rgba(115, 98, 72, 0.08);
+  --accent-gold-border: rgba(115, 98, 72, 0.3);
+  
+  --text-primary: #1c1916; /* Near-black warm charcoal for extreme typography legibility */
+  --text-secondary: #4a453f; /* Highly legible dark warm brown-grey for navigation, subheaders, and summaries */
+  --text-muted: #746d64; /* Darkened sand-grey for visible statistical labels */
+  
+  --border-color: #e2ded5; /* Fine warm taupe lines */
+  --border-focus: #b5ad9e;
+  
+  --success: #2563eb; 
+  --danger: #dc2626;
+  --warning: #d97706;
+  
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Poppins', sans-serif;
+  
+  --shadow-premium: 0 16px 40px rgba(115, 98, 72, 0.06);
+  --shadow-card: 0 4px 24px rgba(115, 98, 72, 0.04);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease-out;
+  
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-round: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--accent-gold);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-gold-hover);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-round);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold-soft);
+}
+
+/* Custom Typography Utilities */
+.text-display {
+  font-family: var(--font-display);
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.letter-spacing-lg {
+  letter-spacing: 2px;
+}
+
+/* Premium Layout Grid & Flex */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Beautiful Button Design System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  user-select: none;
+}
+
+.btn-primary {
+  background-color: var(--accent-gold);
+  color: #ffffff; /* White text provides 6.2:1 high contrast on bronze gold background */
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-gold-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary); /* High contrast sub-text color */
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+.btn-gold-outline {
+  background-color: transparent;
+  border: 1px solid var(--accent-gold); /* Solid border for high visibility */
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+
+.btn-gold-outline:hover {
+  background-color: var(--accent-gold);
+  color: #ffffff;
+}
+
+.btn-danger {
+  background-color: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: var(--danger);
+}
+
+/* Form Inputs */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-family: var(--font-body); /* Geometric sans-serif is much cleaner and readable at small sizes than serif */
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary); /* Highly legible dark warm brown-grey */
+}
+
+.form-control {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-inset);
+}
+
+.form-control:focus {
+  border-color: var(--accent-gold);
+  background-color: var(--bg-tertiary);
+}
+
+/* Premium Card Components */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-premium);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.card:hover {
+  border-color: var(--border-focus);
+  transform: translateY(-2px);
+}
+
+/* Header & Sidebar Structure */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 30px 20px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  left: -260px; /* Slide off-screen by default (shutter closed) */
+  top: 0;
+  z-index: 100;
+  transition: var(--transition-smooth);
+}
+
+.sidebar.open {
+  left: 0; /* Shutter open state */
+}
+
+.sidebar-close-btn {
+  display: none; /* Hide close button on desktop by default */
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 0; /* Collapsed state by default */
+  padding: 40px;
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 20%, rgba(245, 243, 238, 0.4) 0%, rgba(250, 249, 246, 1) 90%);
+  transition: var(--transition-smooth);
+}
+
+.main-content.sidebar-open {
+  margin-left: 260px; /* Push main content to the right on desktop */
+}
+
+/* Shutter Handle Styling */
+.shutter-handle {
+  transition: var(--transition-smooth);
+}
+
+.shutter-handle:hover {
+  background-color: var(--accent-gold-hover) !important;
+  transform: scale(1.1);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-round);
+  border: 1px solid transparent;
+}
+
+.badge-planning {
+  background-color: rgba(130, 128, 123, 0.1);
+  border-color: rgba(130, 128, 123, 0.3);
+  color: var(--text-muted);
+}
+
+.badge-progress {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--warning);
+}
+
+.badge-proofing {
+  background-color: rgba(201, 160, 99, 0.1);
+  border-color: rgba(201, 160, 99, 0.3);
+  color: var(--accent-gold);
+}
+
+.badge-completed {
+  background-color: rgba(96, 165, 250, 0.1);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: var(--success);
+}
+
+/* Interactive Photography Grid Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  aspect-ratio: 3/2;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+}
+
+.gallery-card:hover {
+  transform: scale(1.02);
+  border-color: var(--accent-gold);
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.gallery-card:hover .gallery-img {
+  filter: brightness(0.7);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+  opacity: 0;
+  transition: var(--transition-fast);
+}
+
+.gallery-card:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Client Select Indicators */
+.gallery-proof-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-round);
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  z-index: 10;
+  transition: var(--transition-fast);
+}
+
+.gallery-proof-indicator.selected {
+  background-color: var(--accent-gold);
+  color: #000;
+  border-color: var(--accent-gold);
+}
+
+.mobile-header {
+  display: none; /* Hide on desktop by default */
+}
+
+/* Responsive Off-Canvas Drawer Styles */
+@media (max-width: 1024px) {
+  .shutter-handle {
+    display: none !important;
+  }
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+  }
+  
+  .mobile-menu-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    transition: var(--transition-fast);
+  }
+  
+  .mobile-menu-btn:hover {
+    background-color: var(--bg-tertiary);
+  }
+  
+  .mobile-brand-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .sidebar {
+    left: -260px; /* Hidden off-screen left by default */
+    width: 260px;
+    height: 100vh;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
+    transition: var(--transition-smooth);
+    z-index: 100;
+  }
+  
+  .sidebar.open {
+    left: 0; /* Slide in drawer */
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding: 30px 20px;
+  }
+
+  .main-content.sidebar-open {
+    margin-left: 0 !important;
+  }
+  
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 10, 9, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 95;
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .sidebar-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    transition: var(--transition-fast);
+  }
+  
+  .sidebar-close-btn:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Sidebar Navigation Button Styles */
+.sidebar nav .btn {
+  font-family: var(--font-body) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px !important;
+  padding: 14px 18px !important;
+}

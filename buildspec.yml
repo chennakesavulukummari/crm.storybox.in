@@ -1,0 +1,33 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      # Install React Frontend dependencies
+      - echo "Installing React dependencies..."
+      - cd frontend
+      - npm install
+
+  pre_build:
+    commands:
+      - echo "Pre-build phase complete. Ready to compile."
+
+  build:
+    commands:
+      # Compile production React build
+      - echo "Building React frontend..."
+      - npm run build
+
+  post_build:
+    commands:
+      # Upload built dist folder to S3 UI bucket
+      - echo "Synchronizing build artifacts to S3 Bucket..."
+      - aws s3 sync dist/ s3://$UI_BUCKET_NAME --delete
+      - echo "CI/CD Deployment successful."
+
+artifacts:
+  files:
+    - 'frontend/dist/**/*'
+  discard-paths: yes
